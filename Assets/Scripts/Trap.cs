@@ -19,6 +19,10 @@ public class TrapInternal {
         if (characterMover.IsPlayer) {
             if (trapType == TrapType.Player) {
                 characterMover.health--;
+            } else if(trapType == TrapType.PlayerStrong) {
+                characterMover.health-=5;
+            } else if(trapType == TrapType.PlayerHeal) {
+                characterMover.health++;
             }
         } else {
             if (trapType == TrapType.Npc) {
@@ -31,5 +35,7 @@ public class TrapInternal {
 
 public enum TrapType {
     Player,
-    Npc
+    Npc,
+    PlayerStrong,
+    PlayerHeal
 }
